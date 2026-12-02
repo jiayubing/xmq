@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16131e">
+  <link rel="icon" href="data:,">
+
+
+  <title>打字小猫 · 一小段天气</title>
+  <script type="module" crossorigin src="./assets/index-C8hv2lh4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CmV0Ub4S.css">
+</head>
+<body>
+  <header class="page-header">
+    <a href="../">← 返回首页</a>
+    <h1>打字小猫</h1>
+  </header>
+  <main id="playground">
+      <div class="playground-card">
+        <div class="playground-bar">
+          <div class="playground-bar-left">
+            <span class="playground-title">敲键盘，或在画布里摸猫头</span>
+          </div>
+          <div class="playground-bar-right">
+            <div class="backdrop-pills web-mode-pills" role="group" aria-label="3D / 2D 模式切换">
+              <button class="mini-pill active" data-web-rendermode="3d" type="button">✨ 3D 立体</button>
+              <button class="mini-pill" data-web-rendermode="2d" type="button">🎨 2D 经典</button>
+            </div>
+            <div class="backdrop-pills" role="group" aria-label="预览桌布背景">
+              <button class="mini-pill active" data-backdrop="dark" type="button">深色桌布</button>
+              <button class="mini-pill" data-backdrop="light" type="button">浅色桌布</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-viewport backdrop-dark" id="canvas-viewport">
+          <canvas id="kurocat-canvas" aria-label="2D 实时交互试玩画布"></canvas>
+          <canvas id="kurocat-canvas-3d" class="hidden" aria-label="3D 实时交互试玩画布"></canvas>
+          <div class="stage-hint" id="stage-hint">
+            <span>⌨️ 敲键盘</span>
+            <span>🖱️ 点左/右键</span>
+            <span>🤚 来回摸猫头</span>
+          </div>
+          <div class="web-tail-picker-bar hidden" id="web-tail-picker-bar" role="dialog" aria-label="自定义尾巴按键">
+            <div class="web-tail-picker-top">
+              <span class="web-tail-picker-title" id="web-tail-picker-title">🐾 直接点击下方键帽或敲实体键盘开关（已选 4 键）</span>
+              <button class="web-tail-done-btn" id="btn-web-tail-done" type="button">完成</button>
+            </div>
+            <div class="web-tail-picker-presets">
+              <button class="web-tail-preset" data-web-tailpreset="office" type="button">回车空格</button>
+              <button class="web-tail-preset" data-web-tailpreset="rightFn" type="button">方向/小键盘</button>
+              <button class="web-tail-preset" data-web-tailpreset="edgeMods" type="button">外侧功能键</button>
+              <button class="web-tail-preset danger" data-web-tailpreset="clear" type="button">清空</button>
+            </div>
+          </div>
+          <div class="stage-status-pill" id="stage-status-pill">65% 紧凑 · 面向猫咪</div>
+        </div>
+
+        <div class="playground-dock">
+          <!-- Row 1: 7 Built-in Skins (6 Cats + BigFish) -->
+          <div class="dock-row">
+            <span class="dock-label">切换皮肤</span>
+            <div class="skin-pills" id="skin-pills" role="group" aria-label="选择桌宠皮肤"></div>
+          </div>
+
+          <!-- Row 2: Layout, Orientation & Actions -->
+          <div class="dock-row dock-row-split">
+            <div class="seg-group">
+              <div class="seg-control" role="group" aria-label="键盘配列">
+                <button class="seg-btn active" data-layout="65" type="button">65% 紧凑</button>
+                <button class="seg-btn" data-layout="108" type="button">108 全尺寸</button>
+              </div>
+              <div class="seg-control" role="group" aria-label="键盘视角">
+                <button class="seg-btn active" data-orient="cat" type="button">面向猫咪</button>
+                <button class="seg-btn" data-orient="viewer" type="button">面向观众</button>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <button class="chip-btn active" id="btn-auto-demo" type="button" title="自动演示打字与鼠标点击">▶ 自动演示</button>
+              <button class="chip-btn" id="btn-mouse-demo" type="button" title="演示独立左/右键点击">🖱️ 左右键</button>
+              <button class="chip-btn" id="btn-curious-demo" type="button" title="触发逗猫棒好奇大圆瞳（也可快速甩动鼠标自然触发）">👀 好奇眼</button>
+              <button class="chip-btn" id="btn-cross-demo" type="button" title="触发飞机耳 + 尾巴三连捶桌（也可乱拍键盘自然触发）">💢 尾巴捶桌</button>
+              <button class="chip-btn" id="btn-sleep-demo" type="button" title="触发趴下打瞌睡冒 Zzz（敲任意键抖头醒来）">💤 打瞌睡</button>
+              <button class="chip-btn active" id="btn-bubbles" type="button" title="开关悬浮按键气泡">💬 气泡</button>
+              <button class="chip-btn active" id="btn-purr" type="button" title="开关摸头呼噜声">🔊 呼噜</button>
+              <button class="chip-btn" id="btn-web-headphones" type="button" title="开关电竞耳机">🎧 电竞耳机</button>
+              <button class="chip-btn" id="btn-web-orbit" type="button" title="开启后在画布上拖动可 360° 旋转查看 3D 立体模型">🔄 360° 旋转</button>
+              <button class="chip-btn" id="btn-typing-sound" type="button" aria-pressed="false">打字音</button>
+              <button class="chip-btn" id="btn-handover" type="button" title="在 3D 初始视角让下一只猫接班" disabled>换班</button>
+            </div>
+          </div>
+
+          <div class="dock-row">
+            <span class="dock-label">投喂</span>
+            <button class="chip-btn" id="btn-treat" type="button" aria-pressed="false">喂猫条</button>
+            <button class="chip-btn" id="btn-treat-demo" type="button" aria-pressed="false">演示投喂</button>
+            <span class="treat-hint" id="treat-hint" hidden></span>
+          </div>
+
+          <!-- Row 2.2: Optional 3D Collar & Bell -->
+          <div class="dock-row" id="web-collar-row">
+            <span class="dock-label">3D 项圈</span>
+            <div class="seg-control" role="group" aria-label="3D 项圈铃铛颜色">
+              <button class="seg-btn active" data-web-collar="none" type="button">无</button>
+              <button class="seg-btn" data-web-collar="red" type="button">🔴 红</button>
+              <button class="seg-btn" data-web-collar="blue" type="button">🔵 蓝</button>
+              <button class="seg-btn" data-web-collar="pink" type="button">🩷 粉</button>
+              <button class="seg-btn" data-web-collar="green" type="button">🟢 绿</button>
+            </div>
+          </div>
+
+          <!-- Row 2.5: Customizable Tail Key Patting -->
+          <div class="dock-row tail-row">
+            <span class="dock-label">尾巴拍键</span>
+            <div class="seg-control" role="group" aria-label="尾巴拍键模式">
+              <button class="seg-btn active" data-web-tailmode="smart" type="button" title="平时双手打字，两手忙不过来或打完回车时自动出尾">智能第三只手</button>
+              <button class="seg-btn" data-web-tailmode="custom" type="button" title="只拍你亲手勾选的按键">自定义</button>
+              <button class="seg-btn" data-web-tailmode="edge" type="button" title="近尾外侧边缘区（不拆 WASD）">近尾边缘</button>
+              <button class="seg-btn" data-web-tailmode="off" type="button" title="尾巴只自然摆动，不拍键">仅摆动</button>
+            </div>
+            <button class="chip-btn tail-pick-chip" id="btn-web-tail-picker" type="button" title="直接在上方键盘点击键帽或敲实体键盘自定义尾巴按键">🐾 点选尾巴按键（4）</button>
+          </div>
+
+          <!-- Row 3: Password Privacy Live Test -->
+          <div class="dock-row privacy-row">
+            <span class="dock-label">隐私演示</span>
+            <input id="web-pwd-test" class="pwd-test-input" type="password" autocomplete="off" placeholder="输入任意测试字符，看看它怎么遮住眼睛" aria-label="密码防偷窥演示输入框" />
+            <button class="chip-btn" id="btn-privacy-demo" type="button" title="手动切换密码防偷窥演示">🔒 密码防偷窥</button>
+          </div>
+
+          <!-- Row 4: 20%-150% Smooth Scale Slider -->
+          <div class="dock-row scale-row">
+            <span class="dock-label">无级缩放</span>
+            <input id="web-scale-slider" class="scale-slider" type="range" min="20" max="150" step="1" value="100" aria-label="缩放比例 20% 到 150%" />
+            <button class="scale-val-btn" id="web-scale-val" type="button" title="点击重置为 100%">100%</button>
+          </div>
+        </div>
+      </div>
+  </main>
+
+</body>
+</html>
